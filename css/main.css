@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --content-width: 1400px;
     --color-black: #000;
     --color-white: #fff;
@@ -161,6 +161,7 @@ button {
 
 #hero .paging {
     position: absolute;
+    z-index: 20;
     top: 445px;
     left: 5px;
     width: 45px;
@@ -169,6 +170,7 @@ button {
 
 #hero .control {
     position: absolute;
+    z-index: 21;
     top: 0;
     left: 0;
     display: block;
@@ -470,6 +472,11 @@ button {
     transform: translateX(-50%);
 }
 
+
+.main img[src$="icon-heart.svg"],
+.main img[src$="icon-heart-active.svg"] {
+    cursor: pointer;
+}
 .main .con :is(a, button):focus-visible {
     outline: 2px solid var(--color-black);
     outline-offset: 3px;
@@ -629,6 +636,9 @@ button {
 
 .main .con3 .inner {
     height: 451px;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
 }
 
 .main .con3 h2 {
@@ -649,6 +659,9 @@ button {
     z-index: 1;
     width: 1401px;
     height: 412px;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
     overflow: hidden;
 }
 
@@ -668,12 +681,19 @@ button {
     gap: 20px;
     width: 1412px;
     padding: 0 20px;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    background: #fff;
+    justify-items: start;
 }
 
 .main .con3 .ranking-card {
     width: 328px;
     height: 196px;
-    background: var(--color-white);
+    background: #fff;
+    justify-self: start;
+    text-align: left;
 }
 
 .main .con3 .ranking-card a {
@@ -1303,3 +1323,9 @@ button {
         bottom: 36px;
     }
 }
+
+
+
+
+
+

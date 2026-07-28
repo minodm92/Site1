@@ -1,4 +1,4 @@
-const initHeroSwiper = () => {
+﻿const initHeroSwiper = () => {
     const hero = document.querySelector('.hero-swiper');
 
     if (!hero || typeof Swiper === 'undefined') return;
@@ -22,13 +22,23 @@ const initHeroSwiper = () => {
 
 const initHeroControl = () => {
     const control = document.querySelector('#hero .control');
+    const controlIcon = control?.querySelector('.control-icon');
     const hero = document.querySelector('.hero-swiper');
+    const pauseIcon = 'images/icon-hero-pause.svg';
+    const playIcon = 'images/icon-hero-play.svg';
 
-    if (!control || !hero) return;
+    if (!control || !controlIcon || !hero) return;
+
+    const updateControlState = (isPaused) => {
+        control.classList.toggle('is-paused', isPaused);
+        controlIcon.src = isPaused ? playIcon : pauseIcon;
+        controlIcon.alt = '';
+        control.setAttribute('aria-label', isPaused ? '슬라이드 재생' : '슬라이드 일시정지');
+    };
 
     control.addEventListener('click', () => {
         const swiper = hero.swiper;
-        const isPaused = control.classList.toggle('is-paused');
+        const isPaused = !control.classList.contains('is-paused');
 
         if (swiper) {
             if (isPaused) {
@@ -38,8 +48,10 @@ const initHeroControl = () => {
             }
         }
 
-        control.setAttribute('aria-label', isPaused ? '슬라이드 재생' : '슬라이드 일시정지');
+        updateControlState(isPaused);
     });
+
+    updateControlState(false);
 };
 
 const initHorizontalSlider = ({
@@ -182,6 +194,7 @@ const initRankingSlider = () => {
     const originalCards = Array.from(wrapper.querySelectorAll('.ranking-card')).slice(0, 8);
     const groupCount = 3;
     const cardsPerGroup = 8;
+    const rankingNumbers = ['1', '3', '4', '6', '2', '4', '5', '7'];
 
     wrapper.textContent = '';
 
@@ -192,10 +205,15 @@ const initRankingSlider = () => {
         groupSlide.className = 'swiper-slide ranking-group';
         groupList.className = 'ranking-group-list';
 
-        originalCards.slice(0, cardsPerGroup).forEach((card) => {
+        originalCards.slice(0, cardsPerGroup).forEach((card, index) => {
             const clonedSlide = card.cloneNode(true);
+            const rank = clonedSlide.querySelector('.rank');
 
             clonedSlide.classList.remove('swiper-slide');
+
+            if (rank) {
+                rank.textContent = rankingNumbers[index] || String(index + 1);
+            }
 
             groupList.appendChild(clonedSlide);
         });
@@ -220,6 +238,31 @@ const initRankingSlider = () => {
     });
 };
 
+const initPlaceholderLinks = () => {
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href="#"]');
+
+        if (!link) return;
+
+        event.preventDefault();
+    });
+};
+const initHeartToggle = () => {
+    const defaultIcon = 'images/icon-heart.svg';
+    const activeIcon = 'images/icon-heart-active.svg';
+
+    document.addEventListener('click', (event) => {
+        const heartIcon = event.target.closest('img[src$="icon-heart.svg"], img[src$="icon-heart-active.svg"]');
+
+        if (!heartIcon) return;
+
+        event.preventDefault();
+        const isLiked = heartIcon.classList.toggle('is-liked');
+
+        heartIcon.src = isLiked ? activeIcon : defaultIcon;
+        heartIcon.alt = isLiked ? '좋아요 선택됨' : '좋아요';
+    });
+};
 const initTopButton = () => {
     const topButton = document.querySelector('#footer .top-button');
     const hero = document.querySelector('#hero');
@@ -267,5 +310,12 @@ const initTopButton = () => {
     initPromotionSlider();
     initLiveSlider();
     initRankingSlider();
+    initHeartToggle();
+    initPlaceholderLinks();
     initTopButton();
 })();
+
+
+
+
+
